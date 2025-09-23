@@ -10,7 +10,7 @@ conn = psycopg2.connect(database="prac",
 
 cursor = conn.cursor()
 cursor.execute("DROP TABLE IF EXISTS elec")
-cursor.execute("CREATE TABLE if not exists elec(MPAN varchar(256), ConsumptionDate varchar(256), Consumption JSONB)")
+cursor.execute("CREATE TABLE if not exists elec(MPAN varchar(256), ConsumptionDate DATE, Consumption JSONB, PRIMARY KEY (MPAN, ConsumptionDate))")
 df=pd.read_csv("Speedy_Hire_fulldata 1.csv")
 for index, rows in df.iterrows():
     row=df.iloc[index, 3:]
